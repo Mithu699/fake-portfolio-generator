@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+    }
+
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #1e293b;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    input, textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    textarea {
+      height: 80px;
+      resize: none;
+    }
+
+    button {
+      padding: 10px;
+      width: 100%;
+      background: #38bdf8;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    #output {
+      margin: 40px;
+    }
+
+    .portfolio {
+      background: #020617;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 700px;
+      margin: auto;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    .portfolio h1 {
+      color: #38bdf8;
+      margin-bottom: 5px;
+    }
+
+    .portfolio h3 {
+      color: #94a3b8;
+      margin-top: 0;
+    }
+
+    .skills span {
+      background: #1e293b;
+      padding: 6px 12px;
+      margin: 5px;
+      display: inline-block;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .portfolio h2 {
+      margin-top: 20px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Portfolio Generator</h1>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="role" placeholder="Your Role">
+    <input type="text" id="skills" placeholder="Skills (comma separated)">
+    <textarea id="projects" placeholder="Projects (one per line)"></textarea>
+
+    <button onclick="generatePortfolio()">Generate</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    function generatePortfolio() {
+      let name = document.getElementById("name").value || "Your Name";
+      let role = document.getElementById("role").value || "Your Role";
+
+      let skillsInput = document.getElementById("skills").value;
+      let projectsInput = document.getElementById("projects").value;
+
+      let skills = skillsInput ? skillsInput.split(",") : [];
+      let projects = projectsInput ? projectsInput.split("\\n") : [];
+
+      let skillHTML = skills.map(skill =>
+        `<span>${skill.trim()}</span>`
+      ).join("");
+
+      let projectHTML = projects.map(p =>
+        `<li>${p.trim()}</li>`
+      ).join("");
+
+      let portfolioHTML = `
+        <div class="portfolio">
+          <h1>${name}</h1>
+          <h3>${role}</h3>
+
+          <h2>Skills</h2>
+          <div class="skills">
+            ${skillHTML || "<p>No skills added</p>"}
+          </div>
+
+          <h2>Projects</h2>
+          <ul>
+            ${projectHTML || "<li>No projects added</li>"}
+          </ul>
+        </div>
+      `;
+
+      document.getElementById("output").innerHTML = portfolioHTML;
+    }
+  </script>
+
+</body>
+</html>
